@@ -1,0 +1,53 @@
+name: 同步 Anthropic 规则
+
+on:
+  schedule:
+    - cron: "23 19 * * *" # 北京时间 03:23
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/scripts/v2fly2surge.py
+      - .github/workflows/sync-anthropic.yml
+      - surge/rule/anthropic.extra.list
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sync-anthropic
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: 拉取 v2fly 数据
+        run: git clone --depth 1 https://github.com/v2fly/domain-list-community.git "$RUNNER_TEMP/dlc"
+
+      - name: 转换为 Surge 规则
+        run: |
+          python3 -I .github/scripts/v2fly2surge.py "$RUNNER_TEMP/dlc/data" anthropic \
+            surge/rule/anthropic.list surge/rule/anthropic.extra.list
+
+      - name: 有变化才提交
+        run: |
+          if git diff --quiet -- surge/rule/anthropic.list && git ls-files --error-unmatch surge/rule/anthropic.list >/dev/null 2>&1; then
+            echo "规则无变化"
+            exit 0
+          fi
+          upstream=$(git -C "$RUNNER_TEMP/dlc" rev-parse --short HEAD)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add surge/rule/anthropic.list
+          git commit -m "同步 Anthropic 规则（v2fly ${upstream}）"
+          git push
+
+      # 公开仓库 60 天无提交会停用定时任务，这里每次运行都重新启用一次
+      - name: 保持定时任务启用
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/sync-anthropic.yml/enable"

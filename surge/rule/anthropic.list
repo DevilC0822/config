@@ -1,0 +1,30 @@
+# 由 v2fly/domain-list-community data/anthropic 自动生成，请勿手改
+# 来源: https://github.com/v2fly/domain-list-community
+DOMAIN-SUFFIX,ant.dev
+DOMAIN-SUFFIX,anthropic.com
+DOMAIN-SUFFIX,anthropic.team
+DOMAIN-SUFFIX,antspace.dev
+DOMAIN-SUFFIX,chatbotclaude.com
+DOMAIN-SUFFIX,clau.de
+DOMAIN-SUFFIX,claude.ai
+DOMAIN-SUFFIX,claude.app
+DOMAIN-SUFFIX,claude.com
+DOMAIN-SUFFIX,claude.dev
+DOMAIN-SUFFIX,claude.new
+DOMAIN-SUFFIX,claude.site
+DOMAIN-SUFFIX,claudeacademy.com
+DOMAIN-SUFFIX,claudemcpclient.com
+DOMAIN-SUFFIX,claudemcpcontent.com
+DOMAIN-SUFFIX,claudepages.dev
+DOMAIN-SUFFIX,claudestudio.com
+DOMAIN-SUFFIX,claudeusercontent.com
+DOMAIN,http-intake.logs.us5.datadoghq.com
+DOMAIN,o1158394.ingest.us.sentry.io
+DOMAIN,servd-anthropic-website.b-cdn.net
+
+# 附加规则: anthropic.extra.list
+# Anthropic 自有 IP 段（ARIN 登记 AP-2440，AS399358）
+# 官方入站地址: https://platform.claude.com/docs/en/api/ip-addresses
+IP-CIDR,160.79.104.0/21,no-resolve
+IP-CIDR,153.61.0.0/16,no-resolve
+IP-CIDR6,2607:6bc0::/32,no-resolve
