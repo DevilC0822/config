@@ -1,5 +1,28 @@
-# Anthropic 自有 IP 段（ARIN 登记 AP-2440，AS399358）
-# 官方入站地址: https://platform.claude.com/docs/en/api/ip-addresses
+# 手工维护的补充规则，生成时追加在 v2fly 规则之后（与 v2fly 重复的条目会自动去掉）
+
+# Anthropic 自有域名（v2fly 未收录，已核实归属）
+# interface.feedback：Claude Code 二进制引用，解析到 Anthropic IP
+DOMAIN-SUFFIX,interface.feedback
+# sillylittleguy.org：MarkMonitor 注册，302 跳转到 claude.ai
+DOMAIN-SUFFIX,sillylittleguy.org
+# MCP 官网与注册表，Claude Code 二进制引用
+DOMAIN-SUFFIX,modelcontextprotocol.io
+
+# Anthropic 在第三方平台上的专属子域名
+DOMAIN,anthropic.auth0.com
+DOMAIN,anthropic.imgix.net
+DOMAIN,anthropic-com.ghost.io
+
+# Claude Code 错误上报（https://code.claude.com/docs/en/network-config）
+DOMAIN,browser-intake-us5-datadoghq.com
+
+# 登录时浏览器要用的第三方检查（同一文档）；其他网站用到这两个服务时也会走这里
+DOMAIN-SUFFIX,hcaptcha.com
+DOMAIN,challenges.cloudflare.com
+
+# Anthropic 自有 IP（ARIN 登记 AP-2440，AS399358）
+# 官方地址: https://platform.claude.com/docs/en/api/ip-addresses
 IP-CIDR,160.79.104.0/21,no-resolve
 IP-CIDR,153.61.0.0/16,no-resolve
 IP-CIDR6,2607:6bc0::/32,no-resolve
+IP-ASN,399358,no-resolve

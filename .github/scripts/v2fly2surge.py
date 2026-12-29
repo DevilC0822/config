@@ -77,7 +77,10 @@ def main():
     if skipped:
         body.insert(2, f"# 跳过 regexp 规则 {len(skipped)} 条: " + " ".join(skipped))
     if extra and extra.exists():
-        body += ["", f"# 附加规则: {extra.name}", *[l for l in extra.read_text(encoding="utf-8").splitlines() if l.strip()]]
+        have = {r.lower() for r in rules}
+        lines = [l for l in extra.read_text(encoding="utf-8").splitlines()
+                 if l.strip() and (l.lstrip().startswith("#") or l.strip().lower() not in have)]
+        body += ["", f"# 附加规则: {extra.name}", *lines]
     dst.write_text("\n".join(body) + "\n", encoding="utf-8")
     print(f"{dst}: {len(rules)} 条域名规则", f"，跳过 regexp {len(skipped)} 条" if skipped else "")
 
